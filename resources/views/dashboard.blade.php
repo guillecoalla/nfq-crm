@@ -17,7 +17,7 @@
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-6 min-w-0">
             <div class="card">
                 <div class="flex items-center justify-between px-5 pt-5">
                     <div class="card-title mb-0">Próximas producciones · 21 días</div>
@@ -34,8 +34,8 @@
                                 <div class="font-medium truncate">{{ $p->title }}</div>
                                 <div class="text-xs text-ink-400 truncate">{{ $p->starts_at->format('H:i') }} · {{ $p->location ?: 'Sin ubicación' }} · {{ $p->client?->name ?? '—' }}</div>
                             </div>
-                            <div class="hidden sm:block text-xs text-ink-400">{{ trans_choice(':count técnico|:count técnicos', $p->crew->count()) }}</div>
-                            <x-badge :status="$p->status">{{ Catalog::PRODUCTION_STATUSES[$p->status] }}</x-badge>
+                            <div class="hidden md:block text-xs text-ink-400 whitespace-nowrap">{{ trans_choice(':count técnico|:count técnicos', $p->crew->count()) }}</div>
+                            <x-badge :status="$p->status" class="hidden sm:inline-flex">{{ Catalog::PRODUCTION_STATUSES[$p->status] }}</x-badge>
                         </a>
                     @empty
                         <x-empty>No hay producciones en las próximas tres semanas.</x-empty>

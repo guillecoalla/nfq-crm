@@ -32,7 +32,7 @@
     </div>
 
     <div class="grid lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-6 min-w-0">
             @if ($q->intro)<div class="card card-pad text-sm whitespace-pre-line leading-relaxed">{{ $q->intro }}</div>@endif
             <div class="card overflow-x-auto">
                 <table class="table">

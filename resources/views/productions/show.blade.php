@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-6 min-w-0">
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="card">
                     <div class="px-5 pt-5 card-title mb-0">Equipo humano ({{ $p->crew->count() }})</div>

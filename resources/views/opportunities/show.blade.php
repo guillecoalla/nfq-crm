@@ -58,7 +58,7 @@
             @endif
         </div>
 
-        <div class="lg:col-span-2 space-y-6">
+        <div class="lg:col-span-2 space-y-6 min-w-0">
             @if ($o->description)
                 <div class="card card-pad">
                     <div class="card-title">Necesidades</div>
