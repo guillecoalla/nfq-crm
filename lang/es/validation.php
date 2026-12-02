@@ -1,0 +1,42 @@
+<?php
+
+return [
+    'accepted' => 'Debes aceptar :attribute.',
+    'after' => ':attribute debe ser posterior a :date.',
+    'after_or_equal' => ':attribute debe ser igual o posterior a :date.',
+    'array' => ':attribute no es válido.',
+    'boolean' => ':attribute no es válido.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'current_password' => 'La contraseña no es correcta.',
+    'date' => ':attribute no es una fecha válida.',
+    'email' => ':attribute debe ser un email válido.',
+    'exists' => ':attribute no es válido.',
+    'in' => ':attribute no es válido.',
+    'integer' => ':attribute debe ser un número entero.',
+    'lowercase' => ':attribute debe estar en minúsculas.',
+    'max' => ['numeric' => ':attribute no puede ser mayor que :max.', 'string' => ':attribute no puede tener más de :max caracteres.', 'array' => ':attribute no puede tener más de :max elementos.'],
+    'min' => ['numeric' => ':attribute debe ser al menos :min.', 'string' => ':attribute debe tener al menos :min caracteres.', 'array' => ':attribute debe tener al menos :min elementos.'],
+    'numeric' => ':attribute debe ser un número.',
+    'password' => [
+        'letters' => ':attribute debe contener al menos una letra.',
+        'mixed' => ':attribute debe contener mayúsculas y minúsculas.',
+        'numbers' => ':attribute debe contener al menos un número.',
+        'symbols' => ':attribute debe contener al menos un símbolo.',
+        'uncompromised' => 'Esta :attribute ha aparecido en una filtración de datos. Elige otra.',
+    ],
+    'required' => ':attribute es obligatorio.',
+    'size' => ['string' => ':attribute debe tener :size caracteres.'],
+    'string' => ':attribute debe ser texto.',
+    'unique' => 'Ya existe un registro con este :attribute.',
+
+    'attributes' => [
+        'name' => 'nombre', 'email' => 'email', 'password' => 'contraseña', 'title' => 'título',
+        'client_id' => 'cliente', 'type' => 'tipo', 'service_type' => 'tipo de servicio', 'stage' => 'etapa',
+        'issue_date' => 'fecha de emisión', 'valid_until' => 'validez', 'due_date' => 'vencimiento',
+        'event_date' => 'fecha del evento', 'event_end_date' => 'fecha de fin', 'starts_at' => 'inicio', 'ends_at' => 'fin',
+        'payment_terms_days' => 'plazo de pago', 'tax_rate' => 'IVA', 'discount_pct' => 'descuento',
+        'withholding_pct' => 'retención', 'estimated_value' => 'valor estimado', 'speciality' => 'especialidad',
+        'category' => 'categoría', 'status' => 'estado', 'role' => 'rol', 'body' => 'texto',
+        'nombre' => 'nombre', 'mensaje' => 'mensaje', 'paid_at' => 'fecha de cobro',
+    ],
+];

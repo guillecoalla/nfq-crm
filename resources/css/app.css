@@ -1,3 +1,52 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html { color-scheme: dark; }
+    body { @apply bg-ink-950 text-ink-100 antialiased; }
+    a { @apply transition-colors; }
+    ::selection { @apply bg-coral/40; }
+    input[type="date"]::-webkit-calendar-picker-indicator,
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+}
+
+@layer components {
+    .card { @apply bg-ink-850 border border-white/10 rounded-xl; }
+    .card-pad { @apply p-5; }
+    .card-title { @apply text-xs font-semibold uppercase tracking-wider text-ink-300 mb-3; }
+
+    .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-violet/60 disabled:opacity-50 whitespace-nowrap; }
+    .btn-primary { @apply btn bg-brand text-white shadow-lg shadow-coral/10 hover:brightness-110; }
+    .btn-secondary { @apply btn bg-ink-700 text-ink-100 border border-white/10 hover:bg-ink-600; }
+    .btn-ghost { @apply btn text-ink-300 hover:text-white hover:bg-white/5; }
+    .btn-danger { @apply btn bg-coral/10 text-coral border border-coral/30 hover:bg-coral/20; }
+    .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+
+    .label { @apply block text-xs font-medium text-ink-300 mb-1.5; }
+    .input { @apply block w-full rounded-lg border-white/10 bg-ink-900 text-ink-100 text-sm placeholder-ink-500
+        focus:border-violet focus:ring-violet/40; }
+    .input-error { @apply text-xs text-coral mt-1; }
+    .checkbox { @apply rounded border-white/20 bg-ink-900 text-violet focus:ring-violet/40; }
+
+    .table { @apply w-full text-sm; }
+    .table th { @apply text-left text-xs font-semibold uppercase tracking-wider text-ink-400 px-4 py-3 border-b border-white/10 whitespace-nowrap; }
+    .table td { @apply px-4 py-3 border-b border-white/5 align-top; }
+    .table tbody tr { @apply hover:bg-white/[.02]; }
+
+    .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium border whitespace-nowrap; }
+
+    .link { @apply text-ink-100 hover:text-coral; }
+    .muted { @apply text-ink-300; }
+    .dl dt { @apply text-xs text-ink-400; }
+    .dl dd { @apply text-sm text-ink-100 mb-3; }
+
+    .nav-item { @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-300 hover:text-white hover:bg-white/5; }
+    .nav-item.active { @apply text-white bg-white/[.07]; }
+    .nav-item.active svg { @apply text-coral; }
+
+    .tabs a { @apply px-3 py-1.5 rounded-md text-sm text-ink-300 hover:text-white; }
+    .tabs a.active { @apply bg-ink-700 text-white; }
+}
+[x-cloak]{display:none!important}
