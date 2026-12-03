@@ -6,7 +6,8 @@
 # Hace: PHP de la web y acceso SSH sin chroot, raíz del documento en /public, base de datos y usuario MySQL,
 # .env, dependencias, tablas, usuario administrador y permisos. Se puede repetir sin romper nada.
 set -euo pipefail
-source "$(dirname "${BASH_SOURCE[0]}")/_comun.sh"
+_here="${BASH_SOURCE[0]%/*}"; [ "$_here" = "${BASH_SOURCE[0]}" ] && _here="."
+source "$_here/_comun.sh"
 cd "$APP_DIR"
 [ -f artisan ] || fail "No encuentro el código del CRM en $APP_DIR."
 
@@ -18,7 +19,7 @@ SITE="${SITE:-$(basename "$APP_DIR")}"
 WEBSPACE="/var/www/vhosts/$SUBSCRIPTION"
 HAS_PLESK=0; [ "$(id -u)" = "0" ] && command -v plesk >/dev/null 2>&1 && HAS_PLESK=1
 
-PHP="$(find_php)"
+PHP="$(find_php)" || fail "No encuentro PHP 8.3 o superior. Instálalo en Plesk: Herramientas y configuración > Actualizaciones > PHP."
 PHP_VER="$("$PHP" -r 'echo PHP_MAJOR_VERSION.PHP_MINOR_VERSION;')"   # p. ej. 85
 COMPOSER="$(find_composer)"
 
