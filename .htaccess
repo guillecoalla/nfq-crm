@@ -1,0 +1,6 @@
+# Red de seguridad: si la raíz del documento apunta a esta carpeta en vez de a /public,
+# todo se sirve desde public/ y nunca se exponen .env, vendor/ ni el código.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

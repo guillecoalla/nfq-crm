@@ -53,6 +53,12 @@ class Quote extends Model
         return $this->hasMany(Production::class);
     }
 
+    /** Pasa a «caducado» los presupuestos enviados cuya validez ya ha vencido. Devuelve cuántos. */
+    public static function expireOverdue(): int
+    {
+        return static::where('status', 'enviado')->whereDate('valid_until', '<', today())->update(['status' => 'caducado']);
+    }
+
     public function isExpired(): bool
     {
         return $this->status === 'enviado' && $this->valid_until && $this->valid_until->isPast();

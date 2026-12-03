@@ -12,6 +12,7 @@ class DashboardController extends Controller
 {
     public function __invoke()
     {
+        Quote::expireOverdue(); // sin tarea programada: se comprueba al consultar
         $pipeline = Opportunity::open()
             ->selectRaw('stage, count(*) as n, coalesce(sum(estimated_value),0) as value')
             ->groupBy('stage')->get()->keyBy('stage');

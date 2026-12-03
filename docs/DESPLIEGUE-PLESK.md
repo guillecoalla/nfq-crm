@@ -1,67 +1,50 @@
 # Despliegue en Plesk (crm.enfoque.media)
 
-El CRM es una aplicación Laravel 13. Necesita **PHP 8.3 o superior**, **MySQL/MariaDB** y **Composer**.
-Los estilos y el JavaScript ya van compilados en `public/build`, así que **no hace falta Node.js en el servidor**.
+## Instalación inicial: un solo comando
 
-## 1. Subdominio
+Requisitos previos (ya hechos): el subdominio `crm.enfoque.media` existe y Git de Plesk ha bajado el código
+del repositorio a su carpeta.
 
-1. *Sitios web y dominios* → **Añadir subdominio** → `crm` en `enfoque.media`.
-2. En el subdominio → **Configuración de hosting**:
-   - **Raíz del documento:** `crm.enfoque.media/public`. Tiene que apuntar a `public`, nunca a la carpeta raíz del proyecto.
-   - **Versión de PHP:** 8.3 o 8.4 (FPM servido por Apache o nginx).
-3. **SSL/TLS** → *Let's Encrypt* para `crm.enfoque.media`, con *Redirigir HTTP a HTTPS* activado.
-
-## 2. Base de datos
-
-*Bases de datos* → **Añadir base de datos**, por ejemplo `enfoque_crm` con un usuario propio.
-Apunta el nombre, el usuario y la contraseña: van al `.env`.
-
-## 3. Código (Git)
-
-Recomendado: *Git* en el subdominio → **Repositorio remoto** con la URL del repo de GitHub.
-- Ruta de despliegue: la carpeta raíz del subdominio (`crm.enfoque.media`), **no** `public`.
-- Modo de despliegue: automático (al hacer push) o manual.
-- **Acciones de despliegue adicionales** (ajusta la ruta de PHP a tu versión):
+En la terminal del servidor, **como root**:
 
 ```bash
-/opt/plesk/php/8.3/bin/php /usr/lib/plesk-9.0/composer.phar install --no-dev --optimize-autoloader --no-interaction
-/opt/plesk/php/8.3/bin/php artisan migrate --force
-/opt/plesk/php/8.3/bin/php artisan optimize
+bash /var/www/vhosts/enfoque.media/crm.enfoque.media/bin/instalar.sh
 ```
 
-> Si tu Plesk no tiene `composer.phar` en esa ruta, instala la extensión **PHP Composer** de Plesk o ejecuta `composer install` por SSH.
+Pide solo tu nombre y tu email; también se pueden pasar como argumentos:
+`bash …/bin/instalar.sh "Nombre" email@enfoque.media`. El script hace todo lo demás:
 
-## 4. Primera instalación (una vez, por SSH o terminal de Plesk)
+- quita el chroot del acceso SSH de la suscripción (sin esto fallan los despliegues Git);
+- pone la raíz del documento en `public/` y la versión de PHP más reciente (8.3 o superior);
+- crea la base de datos MySQL `crm_enfoque` con su usuario y una contraseña aleatoria;
+- genera el `.env`: URL, clave de la aplicación, token del formulario web y correo por el servidor de Plesk;
+- instala las dependencias, crea las tablas y crea tu usuario administrador con una contraseña aleatoria;
+- deja todos los archivos a nombre del usuario de la suscripción y comprueba que la web responde.
+
+Al terminar muestra la URL, tu usuario y la contraseña. Se puede volver a ejecutar sin romper nada.
+
+> Si algún ajuste de Plesk no se puede aplicar automáticamente, el script lo avisa con `!` y dice dónde hacerlo a mano.
+> Si la base de datos ya la habías creado tú, te pedirá su nombre, usuario y contraseña.
+
+## Despliegues posteriores
+
+En Plesk → *Git* → *Configuración del repositorio* → **Acciones de despliegue adicionales**, una sola línea:
 
 ```bash
-cd ~/crm.enfoque.media          # o la ruta que use tu suscripción
-cp .env.production.example .env  # y edítalo: base de datos, correo y datos fiscales
-php artisan key:generate
-php artisan migrate --force
-php artisan crm:admin "Tu nombre" tu-email@enfoque.media
-php artisan optimize
+bash bin/desplegar.sh
 ```
 
-`crm:admin` te pide una contraseña. Si la dejas vacía, genera una y la muestra una sola vez.
+Instala las dependencias, aplica las migraciones y regenera la caché, con el PHP correcto detectado solo.
+Con el modo de despliegue automático, cada `git push` a `main` se publica solo.
 
-Permisos: `storage/` y `bootstrap/cache/` tienen que poder escribirse con el usuario de la suscripción (en Plesk ya es así por defecto).
+## Datos fiscales de los PDF
 
-## 5. Tarea programada
+Edita las variables `COMPANY_*` del `.env` (NIF, razón social, dirección, IBAN) y luego ejecuta `bash bin/desplegar.sh`
+o pulsa *Desplegar ahora* para que se apliquen.
 
-*Tareas programadas* → **Añadir tarea** → *Ejecutar un comando* cada minuto (`* * * * *`):
+## Copias de seguridad
 
-```bash
-/opt/plesk/php/8.3/bin/php /var/www/vhosts/enfoque.media/crm.enfoque.media/artisan schedule:run
-```
+Incluye la base de datos `crm_enfoque` en el *Administrador de copias de seguridad* de Plesk.
+Con la base de datos y el `.env` se restaura todo; los PDF se generan al vuelo.
 
-De momento solo marca como **caducados** los presupuestos enviados que han pasado su fecha de validez (a las 03:00).
-
-## 6. Copias de seguridad
-
-Incluye la base de datos `enfoque_crm` en el *Administrador de copias de seguridad* de Plesk.
-Los PDF se generan al vuelo, así que con la base de datos y el `.env` se puede restaurar todo.
-
-## Actualizaciones
-
-Cada `git push` a la rama configurada se despliega solo si el modo es automático. Si no, pulsa *Desplegar ahora* en Plesk.
-Las acciones del punto 3 instalan las dependencias, aplican las migraciones y regeneran la caché.
+No hace falta ninguna tarea programada.

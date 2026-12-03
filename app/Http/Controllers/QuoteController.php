@@ -18,6 +18,7 @@ class QuoteController extends Controller
 {
     public function index(Request $request)
     {
+        Quote::expireOverdue(); // sin tarea programada: se comprueba al consultar
         $quotes = Quote::with('client')
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
             ->when($request->q, fn ($q, $s) => $q->where(fn ($w) => $w->where('number', 'like', "%$s%")
